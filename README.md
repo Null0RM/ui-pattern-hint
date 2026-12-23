@@ -60,6 +60,7 @@ To turn it off for a while: `claude plugin disable ui-pattern-hint` (and `enable
 
 - It reads the text in the prompt box while you type, to find descriptions in it. Where VS Code does not report typing, it reads the box every 0.5 to 1.5 seconds instead.
 - It changes the prompt box only when you press a card or **Undo**.
+- When you send a message, it closes any open cards. The message itself goes through as you wrote it.
 - It sends nothing anywhere. The search runs on your computer, with a list that comes with the plugin. It makes no network requests, runs no commands, and opens none of your files.
 - It saves nothing after the session. During a session it keeps only the candidates on screen, the last text it read, and the words you last replaced, for **Undo**.
 
