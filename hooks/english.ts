@@ -488,6 +488,13 @@ export const isChore = (text: string) => CHORE.test(plainly(text))
 /** Whether a text reports something broken or asks for work on code. */
 export const isTask = (text: string) => TASK.test(plainly(text))
 
+// "Move the three dots button to the left": it is there, and "add a …" is not.
+const CHANGE =
+  /^(?:(?:please|can you|could you|now|then|and|also|just|i want you to|lets) )*(?:change|move|make|remove|delete|hide|update|replace|increase|decrease|reduce|align|center|rename|resize)\b/
+
+/** Whether a text asks for a change to something that is already there. */
+export const isChange = (text: string) => CHANGE.test(plainly(text).trim())
+
 /** How far a text reads as a look rather than a task: 0, 1 or 2. */
 export const describing = (text: string): 0 | 1 | 2 => {
   const plain = plainly(text)

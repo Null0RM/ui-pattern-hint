@@ -4,6 +4,7 @@ import { ROWS } from './catalog'
 import { ENGLISH_ROWS } from './catalog.en'
 import * as english from './english'
 import { GRAMMAR } from './grammar'
+import { ICONS } from './icons'
 import * as korean from './korean'
 
 export type { Hit, Language } from '../types'
@@ -316,6 +317,9 @@ const SHORTEST = 3
 const LIKENESS =
   /[,.!?]+\s+(?:(?:\S+ ){0,3}\S*(?:처럼|같이|느낌으로|느낌)(?: ?해\S*)?|(?:just |kinda )?(?:like|similar to) .*)$/
 
+const isNamed = (hit: Hit | undefined, words: string) =>
+  hit !== undefined && [hit.ko, hit.en].some(name => words.toLowerCase().includes(name.toLowerCase()))
+
 const lookAt = (draft: string, start: number, end: number): Found | undefined => {
   const text = draft.slice(start, end)
   const language = languageOf(text)
@@ -324,8 +328,6 @@ const lookAt = (draft: string, start: number, end: number): Found | undefined =>
   const said = words.map(word => draft.slice(word.start, word.end))
   if (said.length < SHORTEST) return undefined
 
-  const isNamed = (hit: Hit | undefined, words: string) =>
-    hit !== undefined && [hit.ko, hit.en].some(name => words.toLowerCase().includes(name.toLowerCase()))
   const breaks = words.map(({ isBroken }) => isBroken)
   const first = phraseIn(said, breaks, language)
   // A name said before the description is another thing: "in the sign-up form, show …".
@@ -365,6 +367,41 @@ const lookAt = (draft: string, start: number, end: number): Found | undefined =>
   }
 }
 
+// Words with something to say that may follow an icon: mostly where it goes.
+const PLACING = 5
+// How much plainer than the least a description after the icon has to be to count instead:
+// "… 버튼 누르면 화면 아래에서 올라오는 창" is, "… 버튼 누르면 옆에서 메뉴 나오게" is of the icon.
+const BEYOND = 1.2
+
+// What is called by how it is drawn, the last one said.
+const iconAt = (draft: string, start: number, end: number): Found | undefined => {
+  const text = draft.slice(start, end)
+  const language = languageOf(text)
+  const { isChange, isTask, terms } = RULES[language]
+  const last = ICONS[language]
+    .flatMap(([slug, said]) => [...text.matchAll(said)].map(match => ({ slug, at: start + match.index, said: match[0] })))
+    .reduce<{ slug: string; at: number; said: string } | undefined>((a, b) => (a && a.at > b.at ? a : b), undefined)
+  if (last === undefined || isTask(text) || isChange(text)) return undefined
+
+  const hit = index(language).hits.find(({ slug }) => slug === last.slug)
+  if (hit === undefined || isNamed(hit, text)) return undefined
+
+  const till = last.at + last.said.length
+  const later = lookAt(draft, till, end)
+  if (later !== undefined && later.score > BEYOND * FLOOR[language][2]) return later
+  if (terms(draft.slice(till, end)).length > PLACING) return undefined
+
+  return {
+    hits: [hit],
+    score: Infinity,
+    put: picked => {
+      const said = last.said.split(' ')
+
+      return { start: last.at, end: till, text: GRAMMAR[language].put(said, 0, said.length - 1, nameOf(picked)).text }
+    },
+  }
+}
+
 // Where a sentence ends, and where a thought in one may. "네이버처럼" on its own goes on
 // with the sentence before it; what was pasted is nobody's description and is left alone; "헤더에 넣고" and "and make the …" end one request and begin
 // another.
@@ -395,7 +432,7 @@ export const look = (draft: string, caret = draft.length): Found | undefined => 
     name === undefined ? 0 : open + name.index + name[0].length,
   )
 
-  return lookAt(draft, start, end)
+  return iconAt(draft, start, end) ?? lookAt(draft, start, end)
 }
 
 /** Up to three patterns a draft describes, none when it reads as an ordinary request. */

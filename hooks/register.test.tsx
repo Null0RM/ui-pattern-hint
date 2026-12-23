@@ -164,6 +164,39 @@ const EXAMPLES = [
   ['저장하면 잠깐 떴다가 사라지는 알림을 띄워줘', '저장하면 토스트(Toast)를 띄워줘', 'toast'],
 ] as const
 
+test('what is called by its icon is known, and only the icon makes way', () => {
+  const says = {
+    '댓글 옆에 점 세 개 버튼 달아줘': '댓글 옆에 드롭다운 메뉴(Dropdown Menu) 달아줘',
+    '점 세 개 누르면 수정 삭제 나오게 해줘': '드롭다운 메뉴(Dropdown Menu) 누르면 수정 삭제 나오게 해줘',
+    '헤더에 줄 세 개짜리 메뉴 버튼 넣어줘': '헤더에 햄버거 메뉴(Mobile Menu) 넣어줘',
+    '알림 설정에 켜고 끄는 버튼 넣어줘': '알림 설정에 스위치(Switch) 넣어줘',
+    'put a three dot icon at the end of every row': 'put a Dropdown Menu at the end of every row',
+    'add the three-line button that opens a menu': 'add the Mobile Menu',
+    'add a slidey on-off thing for notifications': 'add a Switch for notifications',
+    // What comes after it, told as plainly, is the later one.
+    '점 세 개 버튼 누르면 화면 아래에서 올라오는 창 나오게 해줘':
+      '점 세 개 버튼 누르면 바텀시트(Bottom Sheet) 나오게 해줘',
+  }
+  for (const [said, put] of Object.entries(says)) {
+    const [hit] = search(said)
+    expect(hit && named(said, said.length, hit)?.text).toBe(put)
+  }
+})
+
+test('three of something, or a thing to be changed, is no icon', () => {
+  const others = [
+    '이 줄 세 개 합쳐줘',
+    '제목 밑에 설명 세 줄 넣어줘',
+    '햄버거 사진을 왼쪽에 놓아줘',
+    '점 세 개 버튼을 왼쪽으로 옮겨줘',
+    '점 세 개 버튼이 안 눌려',
+    'combine these three lines into one',
+    'move the three dots button to the left',
+    'add an on-off flag to the config file',
+  ]
+  for (const said of others) expect(search(said)).toEqual([])
+})
+
 test('the examples of the README work', () => {
   for (const [draft, becomes, slug] of EXAMPLES) {
     const hit = look(draft)?.hits[0]

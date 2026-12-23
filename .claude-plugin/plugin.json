@@ -1,7 +1,7 @@
 {
   "name": "ui-pattern-hint",
   "displayName": "UI Pattern Hint",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Describe a UI you cannot name and its likely pattern names appear above the prompt, many with a small moving drawing. Press one to put the name where the description was. English and Korean.",
   "author": { "name": "Null0RM", "url": "https://github.com/Null0RM" },
   "homepage": "https://github.com/Null0RM/ui-pattern-hint",
