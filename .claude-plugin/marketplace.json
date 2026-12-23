@@ -1,0 +1,12 @@
+{
+  "name": "null0rm",
+  "owner": { "name": "Null0RM", "url": "https://github.com/Null0RM" },
+  "description": "Claude Code mods by Null0RM",
+  "plugins": [
+    {
+      "name": "ui-pattern-hint",
+      "source": "./",
+      "description": "Describe a UI you cannot name and see its likely pattern names above the prompt."
+    }
+  ]
+}

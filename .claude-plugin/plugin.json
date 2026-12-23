@@ -1,0 +1,12 @@
+{
+  "name": "ui-pattern-hint",
+  "displayName": "UI Pattern Hint",
+  "version": "0.3.0",
+  "description": "Describe a UI you cannot name and its likely pattern names appear above the prompt, many with a small moving drawing. Press one to put the name where the description was. English and Korean.",
+  "author": { "name": "Null0RM", "url": "https://github.com/Null0RM" },
+  "homepage": "https://github.com/Null0RM/ui-pattern-hint",
+  "repository": "https://github.com/Null0RM/ui-pattern-hint",
+  "license": "MIT",
+  "keywords": ["ui", "ux", "design-patterns", "prompt", "korean"],
+  "types": "./types/index.d.ts"
+}
