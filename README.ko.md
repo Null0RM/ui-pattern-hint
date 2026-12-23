@@ -20,7 +20,9 @@
 
 ## 설치
 
-터미널의 Claude Code 입력칸에서 (2.1.275 이상):
+Claude Code 2.1.287 이상이 필요하고, VS Code에서는 확장 2.1.299 이상이 필요합니다.
+
+터미널의 Claude Code 입력칸에서:
 
 ```
 /plugin install ui-pattern-hint --marketplace Null0RM/ui-pattern-hint

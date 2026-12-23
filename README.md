@@ -20,7 +20,9 @@ Type one of these, stop for a moment, and press the first card.
 
 ## Install
 
-At the prompt of Claude Code in a terminal (2.1.275 or later):
+It needs Claude Code 2.1.287 or later, and in VS Code the extension 2.1.299 or later.
+
+At the prompt of Claude Code in a terminal:
 
 ```
 /plugin install ui-pattern-hint --marketplace Null0RM/ui-pattern-hint
