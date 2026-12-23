@@ -26,7 +26,7 @@
 /plugin install ui-pattern-hint --marketplace Null0RM/ui-pattern-hint
 ```
 
-마켓플레이스를 추가할지 물으면 `y`를 누르고, 설치할 범위를 고릅니다.
+마켓플레이스를 추가할지 물으면 `y`를 누르고, 설치할 범위를 물으면 고릅니다. 다시 시작하지 않아도 바로 쓸 수 있습니다.
 
 셸에서:
 

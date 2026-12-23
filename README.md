@@ -26,7 +26,7 @@ At the prompt of Claude Code in a terminal (2.1.275 or later):
 /plugin install ui-pattern-hint --marketplace Null0RM/ui-pattern-hint
 ```
 
-Answer `y` to add the marketplace, then choose where to install it.
+If it asks, answer `y` to add the marketplace and choose where to install it. The cards work right away, without a restart.
 
 From a shell:
 
